@@ -3,7 +3,7 @@
 //! Part 40007 on the CPC464 (confirmed as IC116 in the 1985 service manual's
 //! parts list), 40010 on the CPC664 and CPC6128. The CPC Plus range replaces it
 //! with the AMS40489 ASIC, which is a different chip and not modelled here — see
-//! `Emu198x/docs/plans/2026-08-13-amstrad-cpc-plan.md`.
+//! <https://github.com/emu198x/docs/blob/main/plans/2026-08-13-amstrad-cpc-plan.md>.
 //!
 //! # What this crate covers
 //!
@@ -67,8 +67,6 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Pen index of the border. The border is a seventeenth pen, selected by
-/// `PENR` bit 4 rather than by a pen number.
 /// The T-state within each character clock on which the Gate Array releases
 /// `/WAIT`, letting the Z80 advance.
 ///
@@ -95,6 +93,8 @@ pub const fn wait_asserted(tstate_in_char: u32) -> bool {
     tstate_in_char != WAIT_FREE_TSTATE
 }
 
+/// Pen index of the border. The border is a seventeenth pen, selected by
+/// `PENR` bit 4 rather than by a pen number.
 pub const BORDER_PEN: u8 = 16;
 
 /// Number of addressable pens including the border.
